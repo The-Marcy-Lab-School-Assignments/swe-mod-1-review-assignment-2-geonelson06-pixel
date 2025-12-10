@@ -26,7 +26,7 @@ Part B: How would you modify the code so that reassigning `playlist2.songCount` 
 
 ### Response 1
 
-Your response...
+15 will be logged to the console. This happens because playlist1 and playlist2 both reference the exact same object in memory. When you change playlist2.songCount, you’re also changing playlist1.songCount because they point to the same place. To prevent this, you need to make a true copy of the object instead of referencing it. You can do this using the spread operator ({ ...playlist1 }).
 
 **Corrected Code:**
 
@@ -36,10 +36,13 @@ const playlist1 = { name: "My Favorites", songCount: 10 };
 const playlist2 = playlist1;
 playlist2.songCount = 15;
 console.log(playlist1.songCount);
+
+
+const playlist1 = { name: "My Favorites", songCount: 10 };
+const playlist2 = { ...playlist1 }; // true copy
+playlist2.songCount = 15;
+console.log(playlist1.songCount);
 ```
-
----
-
 ## Prompt 2
 
 ```js
@@ -62,7 +65,13 @@ For each task below, identify which array method (forEach, filter, map, find, or
 
 Your response...
 
----
+filter – because you want a subset of students with grade > 85.
+
+find – because you're looking for one specific student named Destiny.
+
+reduce – because you're combining values (all grades) into a single number (the average).
+
+map – because you're transforming each student into a string like "Maya: 92".
 
 ## Prompt 3
 
@@ -84,7 +93,19 @@ console.log(upperCaseLetters);
 
 Your response...
 
----
+The error occurs because the code incorrectly calls the function:
+
+letters.map(capitalize());
+
+
+capitalize() runs immediately, before map even executes.
+Because it’s called with no argument, str becomes undefined, and calling undefined.toUpperCase() throws an error. Pass the function itself, not the result of calling it:
+
+const upperCaseLetters = letters.map(capitalize);
+
+If a function is meant to be used as a callback, do not add parentheses.
+
+Add parentheses only when you want to call the function right now.
 
 ## Prompt 4
 
@@ -112,3 +133,26 @@ const grandTotal = orders.reduce((sum, order) => {
 ### Response 4
 
 Your response...
+Part A:
+
+grandTotal will be 135.
+
+45 + 23 + 67 = 135
+
+Part B:
+
+The 0 is the initial value of the accumulator (sum).
+It’s important because:
+
+It ensures the first iteration starts at a known, correct value.
+
+Without it, reduce would start with the first element, which can cause bugs if the array is empty or if you need numeric addition.
+
+Part C: First iteration breakdown
+
+sum: starts at 0 (the initial value)
+
+order: { id: 1, total: 45 } (the first item in the array)
+
+returned value:
+0 + 45 = 45 → this becomes the new sum for the next iteration
